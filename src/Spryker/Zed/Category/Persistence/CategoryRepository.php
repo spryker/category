@@ -501,6 +501,7 @@ class CategoryRepository extends AbstractRepository implements CategoryRepositor
             ->useDescendantNodeQuery()
                 ->leftJoinWithCategory()
                 ->orderByNodeOrder(Criteria::DESC)
+                ->orderByIdCategoryNode()
             ->endUse();
 
         $this->applyCategoryClosureTableFilters($categoryClosureTableQuery, $categoryCriteriaTransfer);
@@ -670,6 +671,7 @@ class CategoryRepository extends AbstractRepository implements CategoryRepositor
 
             $categoryNodeQuery
                 ->orderByNodeOrder(Criteria::DESC)
+                ->orderByIdCategoryNode()
                 ->distinct();
 
             if ($categoryNodeCriteriaTransfer->getIsActive() !== null) {
@@ -1083,6 +1085,7 @@ class CategoryRepository extends AbstractRepository implements CategoryRepositor
             ->useDescendantNodeQuery()
                 ->leftJoinWithCategory()
                 ->orderByNodeOrder(Criteria::DESC)
+                ->orderByIdCategoryNode()
             ->endUse()
             ->filterByDepth(0, Criteria::NOT_EQUAL);
 
